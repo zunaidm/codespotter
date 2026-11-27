@@ -1,10 +1,34 @@
-# CodeSpotter — Highlight Code on Any Page
+<p align="center">
+  <img src="store/logo-512.png" width="96" alt="CodeSpotter logo">
+</p>
 
-CodeSpotter is a Manifest V3 Chrome extension that finds code inside ordinary web text and colors it orange. That includes commands, snippets, file names, SQL and API calls, even when the website didn't mark them up as code. Normal text keeps its original look.
+<h1 align="center">CodeSpotter — Highlight Code on Any Page</h1>
+
+<p align="center">
+  A Chrome extension that finds code hidden in ordinary web text — commands, snippets, file names — and colors it, on any website.<br>
+  <b>100% local · no tracking · doesn't modify pages</b>
+</p>
+
+<p align="center">
+  <img src="store/screenshot-chat.png" width="820" alt="CodeSpotter highlighting commands and code inside an AI chat answer, while normal sentences stay unchanged">
+</p>
+
+CodeSpotter is a Manifest V3 Chrome extension. It finds code inside ordinary web text and colors it orange. That includes commands, snippets, file names, SQL and API calls, even when the website didn't mark them up as code. Normal text keeps its original look.
 
 > To install the package, run **`pip install requests`** and then import the package using **`import requests`**.
 
 It works on AI chats, docs, forums, blogs, GitHub, Stack Overflow, Reddit and other sites, with no per-site setup. All processing happens locally in your browser.
+
+## Screenshots
+
+| Works on any site (forum thread) | One-click control per site |
+|---|---|
+| <img src="store/screenshot-forum.png" alt="Commands, paths and Docker instructions highlighted in a forum thread"> | <img src="store/screenshot-popup.png" alt="CodeSpotter popup showing it is active on the site, with counts and toggles"> |
+
+<p align="center">
+  <img src="store/screenshot-settings.png" width="820" alt="Settings page with color, detection options and a labelled live preview">
+  <br><sub>Settings, with a live preview that runs the real detector on sample text</sub>
+</p>
 
 ---
 
@@ -23,11 +47,12 @@ It works on AI chats, docs, forums, blogs, GitHub, Stack Overflow, Reddit and ot
 
 ## Install (unpacked)
 
-1. Open `chrome://extensions` in Chrome, Edge, Brave or another Chromium browser (version 105 or newer).
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick this folder, the one that contains `manifest.json`.
-4. A welcome tab opens. Click **Allow on all websites** to have it run everywhere automatically. Or skip this and enable it site by site from the toolbar popup.
-5. Pin CodeSpotter from the puzzle-piece menu so the icon stays visible.
+1. Get the code: `git clone https://github.com/zunaidm/codespotter.git`, or click **Code → Download ZIP** on GitHub and extract it.
+2. Open `chrome://extensions` in Chrome, Edge, Brave or another Chromium browser (version 105 or newer).
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and pick this folder, the one that contains `manifest.json`.
+5. A welcome tab opens. Click **Allow on all websites** to have it run everywhere automatically. Or skip this and enable it site by site from the toolbar popup.
+6. Pin CodeSpotter from the puzzle-piece menu so the icon stays visible.
 
 ## Using it
 
