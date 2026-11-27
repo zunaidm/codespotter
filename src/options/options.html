@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeSpotter settings</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="">
+        <div class="brand-name">Code<span>Spotter</span></div>
+      </div>
+      <span id="saved" class="muted" role="status" aria-live="polite"></span>
+    </header>
+
+    <div class="grid">
+      <div class="col stack">
+        <section class="card" aria-labelledby="accessTitle">
+          <h2 id="accessTitle">Where it runs</h2>
+          <p class="muted">CodeSpotter only reads pages you allow. Nothing leaves your browser.</p>
+          <div class="row">
+            <span class="row-label">All websites<small id="allStatus"></small></span>
+            <button id="allBtn" class="btn btn-primary" type="button">Allow on all websites</button>
+          </div>
+          <div class="row" style="display:block">
+            <span class="row-label">Individually allowed sites</span>
+            <ul id="grantedList" class="site-list"></ul>
+          </div>
+          <div class="row" style="display:block">
+            <span class="row-label">Turned off on</span>
+            <ul id="disabledList" class="site-list"></ul>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="lookTitle">
+          <h2 id="lookTitle">Appearance</h2>
+          <div class="row">
+            <span class="row-label" id="colorLabel">Code color</span>
+            <div class="swatches" role="group" aria-labelledby="colorLabel" id="colorSwatches">
+              <input id="color" type="color" aria-label="Custom code color">
+            </div>
+          </div>
+          <label class="row">
+            <span class="row-label">Adjust for contrast<small>Darkens or lightens the color so it stays readable on light and dark pages</small></span>
+            <input id="autoContrast" type="checkbox" role="switch" class="switch">
+          </label>
+          <label class="row">
+            <span class="row-label">Background tint</span>
+            <input id="bgEnabled" type="checkbox" role="switch" class="switch">
+          </label>
+          <div class="row" id="bgRow">
+            <span class="row-label" id="bgLabel">Background color &amp; strength</span>
+            <div class="swatches">
+              <input id="bgColor" type="color" aria-labelledby="bgLabel">
+              <input id="bgOpacity" type="range" min="4" max="40" step="1" aria-label="Background strength">
+            </div>
+          </div>
+          <label class="row">
+            <span class="row-label">Dotted underline<small>Marks code without relying on color alone</small></span>
+            <input id="underline" type="checkbox" role="switch" class="switch">
+          </label>
+          <label class="row">
+            <span class="row-label">Recolor syntax-highlighted code<small>Off keeps a site's own token colors inside code blocks</small></span>
+            <input id="overrideSyntax" type="checkbox" role="switch" class="switch">
+          </label>
+        </section>
+
+        <section class="card" aria-labelledby="detTitle">
+          <h2 id="detTitle">Detection</h2>
+          <label class="row">
+            <span class="row-label">Inline code<small>Snippets inside sentences</small></span>
+            <input id="inlineEnabled" type="checkbox" role="switch" class="switch">
+          </label>
+          <label class="row">
+            <span class="row-label">Code blocks<small>Whole lines and multi-line code</small></span>
+            <input id="blockEnabled" type="checkbox" role="switch" class="switch">
+          </label>
+          <label class="row">
+            <span class="row-label">Marked-up code<small>&lt;code&gt;, &lt;pre&gt;, &lt;kbd&gt; and syntax highlighters</small></span>
+            <input id="detectMarkup" type="checkbox" role="switch" class="switch">
+          </label>
+          <label class="row">
+            <span class="row-label">Code in plain text<small>The smart part: code with no HTML markup</small></span>
+            <input id="detectPatterns" type="checkbox" role="switch" class="switch">
+          </label>
+          <label class="row">
+            <span class="row-label">Monospace text<small>Text a site renders in a code font</small></span>
+            <input id="detectMonospace" type="checkbox" role="switch" class="switch">
+          </label>
+          <div class="row">
+            <span class="row-label" id="sensLabel">Sensitivity<small id="sensHelp"></small></span>
+            <div class="segmented" role="radiogroup" aria-labelledby="sensLabel">
+              <label><input type="radio" name="sensitivity" value="conservative"><span>Strict</span></label>
+              <label><input type="radio" name="sensitivity" value="balanced"><span>Balanced</span></label>
+              <label><input type="radio" name="sensitivity" value="aggressive"><span>Eager</span></label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col stack">
+        <section class="card sticky" aria-labelledby="previewTitle">
+          <h2 id="previewTitle">Live preview</h2>
+          <p class="muted">The same detector that runs on web pages, applied to sample text.</p>
+          <div class="preview-frame" role="region" aria-label="Preview — example text only, not instructions">
+            <div class="preview-badge" aria-hidden="true">Preview — example only</div>
+            <p class="preview-note">Sample text showing how highlighting looks. You don't need to run or do anything written here.</p>
+            <div id="preview" class="preview" aria-live="off"></div>
+          </div>
+          <label for="tryText" class="row-label" style="margin-top:12px;display:block">Try your own text <small class="muted">(it appears in the preview above)</small></label>
+          <textarea id="tryText" class="try" placeholder="Paste a paragraph with some code in it…"></textarea>
+        </section>
+        <section class="card">
+          <h2>Privacy</h2>
+          <p class="muted">Detection runs entirely inside your browser. CodeSpotter makes no network requests, collects no data and has no analytics. Settings sync through your Chrome account if Chrome sync is on.</p>
+          <div class="btn-row">
+            <button id="reset" class="btn" type="button">Restore defaults</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="../shared/settings.js"></script>
+  <script src="../content/detector.js"></script>
+  <script src="../ui/preview.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

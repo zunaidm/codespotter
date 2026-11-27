@@ -1,0 +1,13 @@
+{
+  "name": "codespotter",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Zunaid Mahdi / Innobyte <codespotter@innobyte.io>",
+  "description": "Chrome extension that highlights code inside ordinary web text.",
+  "scripts": {
+    "test": "node test/detector.test.js && node test/heldout.test.js",
+    "test:e2e": "python3 test/e2e.py",
+    "package": "sh tools/package.sh"
+  }
+}

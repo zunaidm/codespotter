@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Forum thread</title>
+<style>
+body{margin:0;font:15px/1.6 Verdana,Geneva,sans-serif;background:#eef1f4;color:#222}
+.wrap{max-width:900px;margin:24px auto}
+.post{background:#fff;border:1px solid #d6dbe1;border-radius:6px;margin-bottom:14px;display:flex}
+.who{width:150px;padding:16px;border-right:1px solid #e3e7ec;font-size:13px;color:#4a5568;flex:none}
+.who b{display:block;color:#1a4f8b}
+.body{padding:16px 20px}
+.body p{margin:0 0 10px}
+h1{font:600 20px/1.3 Verdana,sans-serif;margin:0 0 14px;color:#1a2b3c}
+</style></head><body><div class="wrap">
+<h1>Docker container exits immediately — what am I missing?</h1>
+<div class="post"><div class="who"><b>marisol_dev</b>Member · 212 posts</div><div class="body">
+<p>I built the image with docker build -t myapp . and started it using docker run -d -p 8080:80 myapp, but docker ps shows nothing. The logs only say Error: Cannot find module '/app/index.js' and then it stops.</p>
+<p>My Dockerfile copies everything into /app and the start script in package.json is "start": "node src/index.js". Any ideas? I've been stuck on this all evening.</p>
+</div></div>
+<div class="post"><div class="who"><b>k_oyelaran</b>Moderator · 4,881 posts</div><div class="body">
+<p>Your start script points at src/index.js, but the error mentions /app/index.js, so something else is launching it. Check the CMD line — it probably says CMD ["node", "index.js"]. Change it to CMD ["npm", "start"] and rebuild.</p>
+<p>Also, docker logs &lt;container-id&gt; is your friend here, and docker run -it myapp sh lets you look inside the container.</p>
+</div></div>
+</div></body></html>

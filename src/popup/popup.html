@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>CodeSpotter</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="top">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="">
+        <div class="brand-name">Code<span>Spotter</span></div>
+      </div>
+      <label class="master" title="Turn CodeSpotter on or off everywhere">
+        <span class="visually-hidden">CodeSpotter enabled everywhere</span>
+        <input id="enabled" type="checkbox" role="switch" class="switch">
+      </label>
+    </header>
+
+    <section class="card site" aria-labelledby="host">
+      <div class="site-head">
+        <h2 id="host" class="host">This page</h2>
+        <span id="badge" class="badge" role="status">…</span>
+      </div>
+      <p id="siteStatus" class="muted site-status" aria-live="polite"></p>
+      <div id="siteActions" class="btn-row"></div>
+      <label id="siteToggleRow" class="row hidden">
+        <span class="row-label">Highlight on this site</span>
+        <input id="siteEnabled" type="checkbox" role="switch" class="switch">
+      </label>
+    </section>
+
+    <section class="card" aria-label="What to highlight">
+      <label class="row">
+        <span class="row-label">Inline code<small>Code inside sentences</small></span>
+        <input id="inlineEnabled" type="checkbox" role="switch" class="switch">
+      </label>
+      <label class="row">
+        <span class="row-label">Code blocks<small>Whole lines and multi-line code</small></span>
+        <input id="blockEnabled" type="checkbox" role="switch" class="switch">
+      </label>
+      <label class="row">
+        <span class="row-label">Background tint</span>
+        <input id="bgEnabled" type="checkbox" role="switch" class="switch">
+      </label>
+    </section>
+
+    <section class="card" aria-label="Colors">
+      <div class="row">
+        <span class="row-label" id="colorLabel">Code color</span>
+        <div class="swatches" role="group" aria-labelledby="colorLabel" id="colorSwatches">
+          <input id="color" type="color" aria-label="Custom code color">
+        </div>
+      </div>
+      <div class="row" id="bgColorRow">
+        <span class="row-label" id="bgLabel">Background color</span>
+        <input id="bgColor" type="color" aria-labelledby="bgLabel">
+      </div>
+      <div class="row">
+        <span class="row-label" id="sensLabel">Detection</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="sensLabel">
+          <label><input type="radio" name="sensitivity" value="conservative"><span title="Fewest false positives">Strict</span></label>
+          <label><input type="radio" name="sensitivity" value="balanced"><span>Balanced</span></label>
+          <label><input type="radio" name="sensitivity" value="aggressive"><span title="Catches more, may color some normal text">Eager</span></label>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <button id="reset" class="btn btn-ghost" type="button">Restore defaults</button>
+      <button id="openOptions" class="btn btn-ghost" type="button">All settings →</button>
+    </footer>
+  </main>
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

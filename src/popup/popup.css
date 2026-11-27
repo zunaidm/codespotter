@@ -1,0 +1,15 @@
+body { width: 340px; }
+.popup { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 4px; }
+.master { display: flex; align-items: center; }
+.site-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.host { font-size: 13.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-status { margin: 6px 0 0; font-size: 12px; }
+.site-status:empty { display: none; }
+#siteActions:empty { display: none; }
+#siteActions { margin-top: 10px; }
+#siteToggleRow { margin-top: 6px; border-top: 1px solid var(--border); }
+.card .row:first-child { padding-top: 0; }
+.card .row:last-child { padding-bottom: 0; }
+.foot { display: flex; justify-content: space-between; }
+.counts { font-family: var(--mono); font-size: 11.5px; }

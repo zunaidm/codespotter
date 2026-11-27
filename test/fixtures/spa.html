@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SPA</title></head><body>
+<main id="app"><p>Home page. Nothing technical here at all, just a friendly welcome.</p></main>
+<script>
+window.navTo = (page) => {
+  history.pushState({}, '', '#' + page);
+  const app = document.getElementById('app');
+  app.replaceChildren();
+  const p = document.createElement('p');
+  p.textContent = page === 'docs' ? 'Docs: run docker compose up -d and open config.yaml to configure it.' : 'Home again, no code.';
+  app.appendChild(p);
+};
+</script></body></html>

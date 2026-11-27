@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Assistant chat</title>
+<style>
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf9f7;color:#1f1d1a}
+.top{height:56px;border-bottom:1px solid #e7e4df;display:flex;align-items:center;padding:0 28px;font-weight:600;color:#55504a;background:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:28px 24px}
+.user{background:#efece7;border-radius:16px;padding:12px 16px;margin:0 0 22px auto;max-width:70%;width:fit-content}
+.bot p{margin:0 0 14px}
+.bot .plain{white-space:pre-wrap;background:#fff;border:1px solid #e7e4df;border-radius:10px;padding:14px 16px;margin:0 0 14px;font:14.5px/1.6 system-ui,sans-serif}
+</style></head><body>
+<div class="top">Assistant</div>
+<div class="wrap">
+<div class="user">How do I set up a small Express server and call it from Python?</div>
+<div class="bot">
+<p>First create a folder and run npm init -y, then install Express with npm install express. Create server.js and add this:</p>
+<div class="plain">const express = require("express");
+const app = express();
+app.get("/hello", (req, res) => res.json({ msg: "hi" }));
+app.listen(3000);</div>
+<p>Start it with node server.js. On the Python side, run pip install requests and then import the package using import requests. A call like requests.get("http://localhost:3000/hello").json() returns the message.</p>
+<p>If port 3000 is already taken, set PORT=4000 and read it with process.env.PORT. That's it — the rest of this sentence is plain English and stays exactly as it was.</p>
+</div></div></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chat</title>
+<style>body{font:15px/1.6 system-ui;max-width:700px;margin:30px auto}.msg{padding:10px;margin:8px 0;background:#f6f6f6;border-radius:8px}</style></head><body>
+<div id="log"></div>
+<script>
+// Simulates an AI chat UI that streams a reply by mutating ONE text node,
+// the way React updates text: node.nodeValue = newText.
+const MESSAGES = [
+  'Sure! First run npm install express to add Express. Then create server.js and call app.listen(3000) to start it.',
+  'You can also use pip install requests for Python and import it with import requests.',
+  'This message is ordinary English with no code at all, make sure it stays normal.'
+];
+window.__done = false;
+window.__textNodes = [];
+async function stream() {
+  for (const m of MESSAGES) {
+    const div = document.createElement('div'); div.className = 'msg';
+    const t = document.createTextNode('');
+    div.appendChild(t); document.getElementById('log').appendChild(div);
+    window.__textNodes.push(t);
+    for (let i = 1; i <= m.length; i += 3) { t.nodeValue = m.slice(0, i); await new Promise(r => setTimeout(r, 8)); }
+    t.nodeValue = m;
+  }
+  // later "edit" of the first message, like a framework re-render
+  await new Promise(r => setTimeout(r, 600));
+  window.__textNodes[0].nodeValue = 'Edited: run yarn add express instead.';
+  window.__done = true;
+}
+stream();
+</script></body></html>

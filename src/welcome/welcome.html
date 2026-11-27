@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to CodeSpotter</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main class="welcome">
+    <header class="hero">
+      <img src="../../icons/icon128.png" alt="" class="hero-logo">
+      <h1>Code<span>Spotter</span> is installed</h1>
+      <p class="lead">It finds code hidden in ordinary text — commands, snippets, file names — and colors it, on any website.</p>
+    </header>
+
+    <section class="card demo" aria-labelledby="demoTitle">
+      <h2 id="demoTitle" class="visually-hidden">Preview — example text only</h2>
+      <div class="preview-frame">
+        <div class="preview-badge" aria-hidden="true">Preview — example only</div>
+        <p class="preview-note">This is how CodeSpotter colors code on websites. Nothing here needs to be run — setup is just the choice below.</p>
+        <div id="preview" class="preview"></div>
+      </div>
+    </section>
+
+    <section class="card choose" aria-labelledby="chooseTitle">
+      <h2 id="chooseTitle">Choose where it runs</h2>
+      <p class="muted">Chrome will ask you to confirm. You can change this any time in settings.</p>
+      <div class="choices">
+        <div class="choice">
+          <h3>All websites</h3>
+          <p class="muted">Works automatically everywhere: AI chats, docs, forums, GitHub, Stack Overflow.</p>
+          <button id="allBtn" class="btn btn-primary" type="button">Allow on all websites</button>
+          <p id="allDone" class="done hidden" role="status">✓ Enabled on all websites. Open any page to see it work.</p>
+        </div>
+        <div class="choice">
+          <h3>Only sites I pick</h3>
+          <p class="muted">Click the CodeSpotter icon in the toolbar on a site and choose <b>Enable on this site</b>, or <b>Just this page</b>.</p>
+          <p class="muted tip">Tip: pin it from the puzzle-piece menu so the icon is always visible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Privacy">
+      <div><b>100% local.</b> Detection runs inside your browser.</div>
+      <div><b>No tracking.</b> No analytics, no accounts, no network requests.</div>
+      <div><b>Doesn't touch the page.</b> Colors text without rewriting it.</div>
+    </section>
+    <p class="center"><a href="../options/options.html">Open settings</a></p>
+  </main>
+  <script src="../shared/settings.js"></script>
+  <script src="../content/detector.js"></script>
+  <script src="../ui/preview.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>
