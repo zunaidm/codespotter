@@ -40,7 +40,7 @@ It works on AI chats, docs, forums, blogs, GitHub, Stack Overflow, Reddit and ot
 5. [Permissions](#permissions)
 6. [Project structure](#project-structure)
 7. [Testing](#testing)
-8. [Packaging and publishing](#packaging-and-publishing-to-the-chrome-web-store)
+8. [Building a ZIP](#building-a-zip)
 9. [Known limitations](#known-limitations)
 
 ---
@@ -236,8 +236,7 @@ tools/
   store_assets.py             Regenerates Web Store screenshots and promo tiles
   store-src/                  Demo pages used for the screenshots
   package.ps1, package.sh     Build the upload ZIP
-store/                        Screenshots, promo tiles, 512 px logo
-STORE_LISTING.md              Copy-paste text for the Web Store dashboard
+store/                        Screenshots, promo tiles, 512 px logo (used in this README and the store listing)
 PRIVACY.md                    Privacy policy
 TESTING.md                    Manual test checklist for real websites
 ```
@@ -278,29 +277,13 @@ Real-website checks are in **[TESTING.md](TESTING.md)**.
 
 ---
 
-## Packaging and publishing to the Chrome Web Store
+## Building a ZIP
 
-1. Bump `version` in `manifest.json` for every upload.
-2. Build the ZIP. It must contain `manifest.json` at the root, and leaves out tests and store art.
-   - Windows: `powershell -ExecutionPolicy Bypass -File tools\package.ps1`
-   - macOS/Linux: `sh tools/package.sh`
-   - The output is `dist/codespotter-<version>.zip`.
-3. Go to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). Registration is a one-time $5 fee.
-4. **New item** → upload the ZIP.
-5. **Store listing:** paste the text from `STORE_LISTING.md` and upload the images:
-   - icon: `icons/icon128.png`
-   - screenshots (1280×800): `store/screenshot-*.png`
-   - small promo tile: `store/promo-small-440x280.png`
-   - marquee: `store/promo-marquee-1400x560.png`
-6. **Privacy practices:**
-   - single purpose
-   - permission justifications (copy them from `STORE_LISTING.md`)
-   - "does not collect user data" for every category
-   - certify the developer program policies
-   - privacy policy URL: host `PRIVACY.md` somewhere public, for example a GitHub Pages site or a public gist
-7. **Distribution:** public, all regions. Submit for review.
+To package your own build (for example, to load it on another computer or test a release):
+- Windows: `powershell -ExecutionPolicy Bypass -File tools\package.ps1`
+- macOS/Linux: `sh tools/package.sh`
 
-Host-permission extensions usually get a more careful review. Asking for access as an *optional* permission, keeping a clear single purpose and making no network calls all help.
+The output is `dist/codespotter-<version>.zip`, with `manifest.json` at the root.
 
 ---
 

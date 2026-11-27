@@ -2,3 +2,8 @@ dist/
 node_modules/
 __pycache__/
 *.log
+
+# maintainer-only notes (kept locally, never published)
+PUBLISHING.md
+STORE_LISTING.md
+_to_delete/
